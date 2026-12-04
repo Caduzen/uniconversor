@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <title>UniConversor — Conversão Universal de Alta Fidelidade</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container" role="main">
+        <!-- Barra Superior Global: Star Chip + Alternador de Tema + Idiomas -->
+        <nav class="top-nav-bar" id="topNavBar" role="region" aria-label="Preferências globais e apoio">
+            <!-- Star Chip -->
+            <a href="#" id="gitStarBtn" class="star-chip" role="button" aria-label="Apoiar projeto com uma estrela no GitHub">
+                <svg class="star-svg" width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span id="starChipText">Apoiar no GitHub</span>
+                <span class="star-count-badge">⭐</span>
+            </a>
+
+            <!-- Controles do Topo à Direita: Tema + Seletor de Idiomas -->
+            <div class="top-nav-controls">
+                <!-- Alternador de Tema (Auto do Sistema / Escuro / Claro) -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Alternar tema de cores" title="Tema: Automático / Escuro / Claro">
+                    <span class="theme-icon" id="themeIcon">🌓</span>
+                    <span class="theme-label" id="themeLabel">Auto</span>
+                </button>
+
+                <!-- Seletor de Idiomas -->
+                <div class="lang-selector-group">
+                    <label for="languageSelect" class="lang-label" title="Idioma / Language">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <span class="sr-only">Idioma / Language:</span>
+                    </label>
+                    <select id="languageSelect" class="language-select" aria-label="Selecionar idioma do aplicativo">
+                        <option value="en">English (EN)</option>
+                        <option value="pt-BR">Português (BR)</option>
+                        <option value="pt-PT">Português (PT)</option>
+                        <option value="es">Español (ES)</option>
+                        <option value="fr">Français (FR)</option>
+                        <option value="de">Deutsch (DE)</option>
+                        <option value="ru">Русский (RU)</option>
+                        <option value="zh-CN">简体中文 (ZH)</option>
+                        <option value="ja">日本語 (JA)</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+
+        <header class="header">
+            <div class="logo">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="8" y="4" width="32" height="40" rx="6" fill="#E11D48"/>
+                    <rect x="14" y="13" width="20" height="2.5" rx="1.25" fill="white"/>
+                    <rect x="14" y="20" width="20" height="2.5" rx="1.25" fill="white"/>
+                    <rect x="14" y="27" width="14" height="2.5" rx="1.25" fill="white"/>
+                    <rect x="14" y="34" width="17" height="2.5" rx="1.25" fill="white"/>
+                </svg>
+                <h1 id="appTitle">UniConversor</h1>
+            </div>
+            <p class="subtitle" id="appSubtitle">Conversão Universal de Documentos, PDFs, Imagens, Vídeos e Áudio preservando qualidade original</p>
+        </header>
+
+        <!-- Seletor de Categoria Unificado (Segmented Control - Documentos & PDF / Áudio & Vídeo) -->
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Modo de Operação">
+            <button type="button" class="category-tab active" id="tabDocuments" role="tab" aria-selected="true" aria-controls="mainContentSection">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span id="tabDocsTitle">Documentos &amp; PDF</span>
+                <span class="tab-badge" id="tabDocsBadge">PDF ⇄ Office</span>
+            </button>
+
+            <button type="button" class="category-tab" id="tabMedia" role="tab" aria-selected="false" aria-controls="mainContentSection">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+                <span id="tabMediaTitle">Áudio &amp; Vídeo</span>
+                <span class="tab-badge tab-badge-media" id="tabMediaBadge">Vídeo ➔ MP3 / MP4</span>
+            </button>
+        </div>
+
+        <section class="main-content" id="mainContentSection">
+            <!-- Área de Upload / Drag & Drop -->
+            <div class="upload-area" id="uploadArea" tabindex="0" role="button" aria-label="Selecionar ou arrastar um ou múltiplos arquivos para converter em PDF">
+                <div class="upload-icon" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 8V42M32 8L18 22M32 8L46 22" stroke="#FB7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 44V54C10 56.2091 11.7909 58 14 58H50C52.2091 58 54 56.2091 54 54V44" stroke="#FB7185" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="upload-copy">
+                    <p class="upload-text" id="uploadText">Arraste e solte um ou múltiplos arquivos aqui</p>
+                    <p class="upload-subtext" id="uploadSubtext">Preserva fontes, tabelas, recuos, quebras de linha, cores e imagens originais</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="selectFileBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M10 3V13M10 3L6 7M10 3L14 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 13V16C3 16.5523 3.44772 17 4 17H16C16.5523 17 17 16.5523 17 16V13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="selectFileBtnText">Selecionar Arquivos</span>
+                </button>
+            </div>
+
+            <!-- Gerenciador de Arquivos (Suporta 1 ou Múltiplos Arquivos Reordenáveis) -->
+            <div class="file-manager hidden" id="fileManager">
+                <!-- Topo: Contador de Arquivos + Botões de Adicionar Mais e Limpar -->
+                <div class="file-manager-top">
+                    <div class="file-manager-meta">
+                        <span class="file-count-badge" id="fileCountBadge">1 arquivo</span>
+                        <span class="file-total-size" id="fileTotalSize">0 KB</span>
+                    </div>
+                    <div class="file-manager-top-actions">
+                        <button type="button" class="btn btn-ghost-action" id="addMoreFilesBtn" aria-label="Adicionar mais arquivos">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span id="addMoreFilesBtnText">Adicionar Mais</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost-action btn-danger-ghost" id="clearAllFilesBtn" aria-label="Limpar todos os arquivos">
+                            <span id="clearAllFilesBtnText">Limpar Todos</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Seletor de Modo de Saída (Exibido para múltiplos arquivos) -->
+                <div class="output-mode-selector hidden" id="outputModeSelector" role="radiogroup" aria-labelledby="outputModeTitle">
+                    <span class="output-mode-title" id="outputModeTitle">Modo de Exportação para Múltiplos Arquivos:</span>
+                    <div class="segmented-control">
+                        <label class="segment-label" id="labelModeMerge">
+                            <input type="radio" name="outputMode" value="merge" id="modeMergeRadio" checked class="segment-input" />
+                            <span class="segment-content">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg>
+                                <span class="segment-title" id="modeMergeTitle">Juntar em 1 PDF só</span>
+                                <span class="segment-sub" id="modeMergeSub">(Mesclagem na ordem abaixo)</span>
+                            </span>
+                        </label>
+                        <label class="segment-label" id="labelModeSeparate">
+                            <input type="radio" name="outputMode" value="separate" id="modeSeparateRadio" class="segment-input" />
+                            <span class="segment-content">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                                <span class="segment-title" id="modeSeparateTitle">Manter arquivos separados</span>
+                                <span class="segment-sub" id="modeSeparateSub">(1 PDF para cada arquivo)</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dica de Reordenação Tátil Arrastável -->
+                <div class="reorder-hint-banner" id="reorderHintBanner">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 15l5 5 5-5"></path>
+                        <path d="M7 9l5-5 5 5"></path>
+                    </svg>
+                    <span id="reorderHintText">Arraste os cards para organizar a ordem das páginas no PDF ou use as setas.</span>
+                </div>
+
+                <!-- Lista de Cards de Arquivos com Scroll e Drag & Drop -->
+                <div class="file-list-scrollable" id="fileListScrollable" role="list" aria-label="Lista de arquivos selecionados">
+                    <!-- Cards são gerados e ordenados dinamicamente via renderer.js -->
+                </div>
+            </div>
+
+            <!-- Painel de Opções Unificado: Documentos, PDF e Mídia -->
+            <div class="options-panel hidden" id="conversionOptions" aria-label="Opções de conversão e formato">
+                <!-- Seletor de Ação para PDF (Exibido quando há arquivos PDF na fila) -->
+                <div class="pdf-target-selector hidden" id="pdfTargetSelector" role="region" aria-labelledby="targetFormatTitle">
+                    <span class="option-label" id="targetFormatTitle">O que deseja fazer com seus arquivos PDF?</span>
+                    <div class="target-grid" role="radiogroup" aria-labelledby="targetFormatTitle">
+                        <label class="target-card active" id="targetCardMerge" role="radio" aria-checked="true" tabindex="0">
+                            <input type="radio" name="pdfAction" value="optimize_merge" checked class="sr-only" tabindex="-1" aria-hidden="true">
+                            <span class="target-title" id="targetTitleMerge">Organizar &amp; Otimizar PDF</span>
+                            <span class="target-desc" id="targetDescMerge">Juntar múltiplos PDFs, reordenar páginas ou reduzir tamanho</span>
+                        </label>
+                        <label class="target-card" id="targetCardWord" role="radio" aria-checked="false" tabindex="0">
+                            <input type="radio" name="pdfAction" value="to_docx" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <span class="target-title" id="targetTitleWord">Converter para Word (.docx)</span>
+                            <span class="target-desc" id="targetDescWord">Extrai texto editável preservando parágrafos e tabelas</span>
+                        </label>
+                        <label class="target-card" id="targetCardExcel" role="radio" aria-checked="false" tabindex="0">
+                            <input type="radio" name="pdfAction" value="to_xlsx" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <span class="target-title" id="targetTitleExcel">Extrair para Excel (.xlsx)</span>
+                            <span class="target-desc" id="targetDescExcel">Detecta linhas e colunas para gerar planilha com células</span>
+                        </label>
+                        <label class="target-card" id="targetCardPptx" role="radio" aria-checked="false" tabindex="0">
+                            <input type="radio" name="pdfAction" value="to_pptx" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <span class="target-title" id="targetTitlePptx">Apresentação PowerPoint (.pptx)</span>
+                            <span class="target-desc" id="targetDescPptx">Gera slides widescreen de alta nitidez prontos para editar</span>
+                        </label>
+                        <!-- Opção 1: Páginas Inteiras para Imagem (JPG / PNG) -->
+                        <label class="target-card" id="targetCardPageImages" role="radio" aria-checked="false" tabindex="0">
+                            <input type="radio" name="pdfAction" value="to_page_images" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <div class="target-card-header">
+                                <span class="target-badge badge-teal" id="badgePageImages">Página Inteira • 300 DPI</span>
+                            </div>
+                            <div class="target-card-body">
+                                <div class="target-title-wrap">
+                                    <svg class="target-icon text-teal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg>
+                                    <span class="target-title" id="targetTitlePageImages">Páginas para Imagem (JPG / PNG)</span>
+                                </div>
+                                <span class="target-desc" id="targetDescPageImages">Converte cada página inteira do PDF em imagem limpa em alta resolução</span>
+                            </div>
+                        </label>
+                        <!-- Opção 2: Extrair Imagens Embutidas -->
+                        <label class="target-card" id="targetCardExtractImages" role="radio" aria-checked="false" tabindex="0">
+                            <input type="radio" name="pdfAction" value="to_extracted_images" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <div class="target-card-header">
+                                <span class="target-badge badge-amber" id="badgeExtractImages">Fotos &amp; Logos • Sem Perdas</span>
+                            </div>
+                            <div class="target-card-body">
+                                <div class="target-title-wrap">
+                                    <svg class="target-icon text-amber" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                    </svg>
+                                    <span class="target-title" id="targetTitleExtractImages">Extrair Imagens Embutidas</span>
+                                </div>
+                                <span class="target-desc" id="targetDescExtractImages">Extrai todas as fotos, gráficos e logos embutidos dentro do PDF</span>
+                            </div>
+                        </label>
+                        <label class="target-card" id="targetCardText" role="radio" aria-checked="false" tabindex="0">
+                            <input type="radio" name="pdfAction" value="to_txt" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <span class="target-title" id="targetTitleText">Texto Limpo (.txt)</span>
+                            <span class="target-desc" id="targetDescText">Extrai todo o texto puro para Bloco de Notas ou Notion</span>
+                        </label>
+                    </div>
+
+                    <!-- Sub-painel contextual de formato e DPI para imagens -->
+                    <div class="image-sub-options hidden" id="imageSubOptions" role="region" aria-label="Ajustes de saída de imagem">
+                        <div class="option-group">
+                            <label for="imageFormatSelect" class="option-label" id="labelImageFormat">Formato de Saída</label>
+                            <select id="imageFormatSelect" class="select-control">
+                                <option value="png" selected id="optImgPng">PNG (Sem Perdas / Nítido)</option>
+                                <option value="jpg" id="optImgJpg">JPG (Compacto / Fotográfico)</option>
+                            </select>
+                        </div>
+                        <div class="option-group" id="imageDpiGroup">
+                            <label for="imageDpiSelect" class="option-label" id="labelImageDpi">Resolução da Página</label>
+                            <select id="imageDpiSelect" class="select-control">
+                                <option value="300" selected id="optDpi300">300 DPI (Ultra HD / Impressão)</option>
+                                <option value="150" id="optDpi150">150 DPI (Recomendado / Balanceado)</option>
+                                <option value="72" id="optDpi72">72 DPI (Econômico / Telas)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opções de Layout de Página (Documentos Comuns) -->
+                <div class="doc-page-options" id="docPageOptions">
+                    <div class="option-group">
+                        <label for="pageSizeSelect" class="option-label" id="labelPageSize">Tamanho da Página</label>
+                        <select id="pageSizeSelect" class="select-control">
+                            <option value="auto" selected id="optPageOriginal">Original do Arquivo (Padrão)</option>
+                            <option value="A4" id="optPageA4">A4 (210 × 297 mm)</option>
+                            <option value="Letter" id="optPageLetter">Carta / Letter (216 × 279 mm)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="orientationSelect" class="option-label" id="labelOrientation">Orientação</label>
+                        <select id="orientationSelect" class="select-control">
+                            <option value="auto" selected id="optOrientAuto">Original / Automática</option>
+                            <option value="portrait" id="optOrientPortrait">Retrato (Vertical)</option>
+                            <option value="landscape" id="optOrientLandscape">Paisagem (Horizontal)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="marginSelect" class="option-label" id="labelMargin">Margens</label>
+                        <select id="marginSelect" class="select-control">
+                            <option value="default" selected id="optMarginDefault">Original / Padrão</option>
+                            <option value="compact" id="optMarginCompact">Compacta (10 mm)</option>
+                            <option value="none" id="optMarginNone">Sem Margem (0 mm)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Painel de Configurações de Mídia (Áudio & Vídeo) -->
+                <div class="media-options-panel hidden" id="mediaOptionsPanel">
+                    <div class="media-presets-group">
+                        <span class="option-label" id="mediaPresetTitle">Ação de Mídia Desejada:</span>
+                        <div class="preset-cards-grid">
+                            <label class="preset-card active" id="presetAudioCard">
+                                <input type="radio" name="mediaPreset" value="extract_audio" checked class="sr-only">
+                                <div class="preset-header">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9 18V5l12-2v13"></path>
+                                        <circle cx="6" cy="18" r="3"></circle>
+                                        <circle cx="18" cy="16" r="3"></circle>
+                                    </svg>
+                                    <span class="preset-name" id="presetAudioTitle">Extrair Áudio (MP3 / WAV / AAC)</span>
+                                </div>
+                                <span class="preset-desc" id="presetAudioDesc">Ideal para vídeos, palestras e áudios de WhatsApp (.opus / .ogg)</span>
+                            </label>
+
+                            <label class="preset-card" id="presetVideoCard">
+                                <input type="radio" name="mediaPreset" value="convert_video" class="sr-only">
+                                <div class="preset-header">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                        <line x1="7" y1="2" x2="7" y2="22"></line>
+                                        <line x1="17" y1="2" x2="17" y2="22"></line>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    </svg>
+                                    <span class="preset-name" id="presetVideoTitle">Vídeo MP4 Universal</span>
+                                </div>
+                                <span class="preset-desc" id="presetVideoDesc">Converte MKV, MOV ou AVI para MP4 leve, compatível com WhatsApp e TV</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="media-settings-grid">
+                        <div class="option-group">
+                            <label for="mediaFormatSelect" class="option-label" id="labelMediaFormat">Formato de Saída</label>
+                            <select id="mediaFormatSelect" class="select-control">
+                                <option value="mp3" selected id="optFormatMp3">MP3 Universal (Compatível com tudo)</option>
+                                <option value="wav" id="optFormatWav">WAV Sem Perdas (Qualidade de Estúdio)</option>
+                                <option value="m4a" id="optFormatM4a">M4A / AAC (Apple, iPhone &amp; Web)</option>
+                                <option value="mp4" id="optFormatMp4">MP4 H.264 (Vídeo Compatível)</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group">
+                            <label for="mediaBitrateSelect" class="option-label" id="labelMediaQuality">Qualidade / Taxa de Bits</label>
+                            <select id="mediaBitrateSelect" class="select-control">
+                                <option value="192" selected id="optBitrate192">192 kbps (Recomendado — Alta Qualidade)</option>
+                                <option value="320" id="optBitrate320">320 kbps (Máxima Fidelidade Sonora)</option>
+                                <option value="128" id="optBitrate128">128 kbps (Econômico — Menor Tamanho)</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group toggle-group">
+                            <label class="toggle-control" id="labelToggleNormalize">
+                                <input type="checkbox" id="normalizeAudioCheck" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-text" id="labelNormalizeAudio">Equalizar Volume (Remove áudio baixo)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação Principal -->
+            <div class="actions hidden" id="actions">
+                <button type="button" class="btn btn-primary btn-large" id="convertBtn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="convertBtnText">Converter para PDF Fiel</span>
+                </button>
+
+                <button type="button" class="btn btn-optimize hidden" id="optimizeBtn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="optimizeBtnText">Otimizar e Reduzir Tamanho do PDF</span>
+                </button>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="progress-container hidden" id="progressContainer" role="status" aria-live="polite">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processando arquivos com fidelidade original...</p>
+            </div>
+
+            <!-- Mensagem de Sucesso (Tela 3) -->
+            <div class="success-message hidden" id="successMessage" role="region" aria-live="polite">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" fill="#0D9488"/>
+                    <path d="M20 32L28 40L44 24" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="success-text" id="successTitle">PDF gerado com sucesso!</p>
+                <p class="success-meta" id="successMeta">Formatação original preservada</p>
+                <div class="saved-path-box" id="successDetails"></div>
+                <div class="success-actions">
+                    <button type="button" class="btn btn-optimize" id="openPdfBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M14 3H21V10M21 3L10 14M18 13V19C18 20.1046 17.1046 21 16 21H5C3.89543 21 3 20.1046 3 19V8C3 6.89543 3.89543 6 5 6H11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="openPdfBtnText">Abrir PDF</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="showInFolderBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M3 7C3 5.89543 3.89543 5 5 5H9.58579C9.851 5 10.1054 5.10536 10.2929 5.29289L12 7H19C20.1046 7 21 7.89543 21 9V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="showInFolderBtnText">Mostrar na Pasta</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" id="newConversionBtn">
+                        <span id="newConversionBtnText">Nova Conversão</span>
+                    </button>
+                </div>
+
+                <!-- Card de Apoio Solidário: PIX via QR Code e Carteiras Internacionais (BMC, Ko-fi & Afdian) -->
+                <div class="pix-card" id="pixSolidarioCard" role="complementary" aria-labelledby="pixCardTitle">
+                    <div class="pix-card-header">
+                        <div class="pix-card-header-top">
+                            <span class="pix-badge" id="pixBadge">Apoio Solidário</span>
+                            <span class="pix-badge-sub" id="pixBadgeSub">Projeto Livre &amp; Independente</span>
+                        </div>
+                        <h2 class="pix-card-title" id="pixCardTitle">Se gostou do sistema, nos compre uma coca-cola 🥺</h2>
+                        <p class="pix-card-desc" id="pixCardDesc">
+                            Faça um PIX pelo QR Code ou apoie através das carteiras internacionais abaixo.
+                        </p>
+                    </div>
+
+                    <div class="pix-body">
+                        <!-- Lado Esquerdo: PIX Exclusivo via QR Code (Para Brasileiros) -->
+                        <div class="pix-qr-wrapper">
+                            <span class="pix-method-tag" id="pixMethodTag">Chave PIX (Brasil)</span>
+                            <div class="pix-qr-frame">
+                                <img src="pix-qrcode.png" alt="QR Code PIX Solidário" id="pixQrImg" class="pix-qr-img" width="136" height="136" />
+                            </div>
+                            <span class="pix-qr-hint" id="pixQrHint">Aponte a câmera do celular</span>
+                        </div>
+
+                        <div class="pix-divider-v" aria-hidden="true"></div>
+
+                        <!-- Lado Direito: Carteiras Internacionais (BMC, Ko-fi & Afdian) + Contato para Parcerias -->
+                        <div class="pix-info-col">
+                            <span class="pix-method-tag" id="intlSupportTag">Apoio Internacional (Estrangeiros)</span>
+                            <p class="intl-desc" id="intlDesc">
+                                Doe com cartão internacional, Apple Pay, Google Pay, Alipay ou WeChat Pay:
+                            </p>
+                            
+                            <div class="wallet-buttons-grid">
+                                <button type="button" class="btn btn-wallet btn-bmc" id="openBmcBtn" aria-label="Abrir Buy Me a Coffee">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                                        <line x1="6" y1="1" x2="6" y2="4"></line>
+                                        <line x1="10" y1="1" x2="10" y2="4"></line>
+                                        <line x1="14" y1="1" x2="14" y2="4"></line>
+                                    </svg>
+                                    <span>Buy Me a Coffee</span>
+                                </button>
+                                
+                                <button type="button" class="btn btn-wallet btn-kofi" id="openKofiBtn" aria-label="Abrir Ko-fi">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                    <span>Ko-fi</span>
+                                </button>
+
+                                <button type="button" class="btn btn-wallet btn-afdian" id="openAfdianBtn" aria-label="Abrir Afdian">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    <span>Afdian (爱发电)</span>
+                                </button>
+                            </div>
+
+                            <!-- Área Discreta de Contato para Parcerias (Sem exibir o e-mail diretamente) -->
+                            <div class="partnership-contact-area">
+                                <button type="button" class="btn btn-partnership" id="contactPartnershipBtn" aria-label="Entrar em contato para parcerias e outras formas de apoio">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    <span id="contactPartnershipText">Contato para Parcerias</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensagem de Erro -->
+            <div class="error-message hidden" id="errorMessage" role="alert">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" fill="#E11D48"/>
+                    <path d="M22 22L42 42M22 42L42 22" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="error-text" id="errorTitle">Não foi possível concluir a conversão</p>
+                <p class="error-subtext" id="errorDetails">Verifique se o arquivo não está corrompido ou protegido por senha.</p>
+                <button type="button" class="btn btn-secondary" id="retryBtn">
+                    <span id="retryBtnText">Voltar e Tentar Novamente</span>
+                </button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer-title" id="footerTitle">Formatos suportados com preservação de layout original:</p>
+            <div class="format-badges" id="formatBadgesList" aria-label="Lista de formatos suportados">
+                <span class="badge" id="badgeWord">Word (DOCX, DOC, RTF, ODT)</span>
+                <span class="badge" id="badgeNotes">Notas &amp; Texto (TXT, MD, NOTE)</span>
+                <span class="badge" id="badgeSheets">Planilhas (XLSX, XLS, CSV, ODS)</span>
+                <span class="badge" id="badgeSlides">Slides (PPTX, PPT, ODP)</span>
+                <span class="badge" id="badgeCode">Web &amp; Código (HTML, JSON, XML, SQL)</span>
+                <span class="badge" id="badgeImages">Fotos &amp; Imagens (PNG, JPG, JFIF, HEIC, WEBP, AVIF, SVG, TIFF, BMP)</span>
+                <span class="badge badge-pdf" id="badgePdf">Documentos PDF (Juntar, Converter &amp; Otimizar)</span>
+                <span class="badge badge-media" id="badgeMedia">Vídeo &amp; Áudio (MP4, MKV, AVI, MOV, OGG, OPUS WhatsApp, MP3, WAV, AAC)</span>
+            </div>
+            <div class="pdf-hint-box" id="pdfHintBox" role="note" aria-label="Dica para arquivos PDF">
+                <span class="pdf-hint-icon" aria-hidden="true">💡</span>
+                <div class="pdf-hint-content">
+                    <strong class="pdf-hint-lead" id="pdfHintTitle">Dica de PDFs:</strong>
+                    <span class="pdf-hint-text" id="pdfHintText">Se adicionar arquivos PDF, você pode juntá-los a outros documentos ou mesclar múltiplos PDFs em um só na ordem que preferir. Também é possível alterar o formato/página (A4, Carta) ou otimizar o tamanho, tanto em um PDF único unificado quanto em arquivos separados.</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

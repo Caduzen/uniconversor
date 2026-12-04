@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self';">
+    <meta name="theme-color" content="#121214">
+    <title>UniConversor Mobile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="mobile-shell">
+        <!-- Barra Superior Compacta Mobile -->
+        <header class="top-app-bar" role="banner">
+            <div class="brand-cluster">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="6" y="4" width="36" height="40" rx="7" fill="#DC2626"/>
+                        <rect x="13" y="13" width="22" height="3" rx="1.5" fill="#FFFFFF"/>
+                        <rect x="13" y="21" width="22" height="3" rx="1.5" fill="#FFFFFF"/>
+                        <rect x="13" y="29" width="15" height="3" rx="1.5" fill="#FFFFFF"/>
+                        <rect x="13" y="36" width="18" height="3" rx="1.5" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+                <div class="brand-titles">
+                    <div class="brand-title-row">
+                        <h1 id="appTitle" class="app-title">UniConversor</h1>
+                        <span class="version-pill">v1.0.2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles do Topo Mobile: Star Chip + Tema (Auto/Escuro/Claro) + Idiomas -->
+            <div class="top-nav-controls">
+                <a href="https://github.com/Caduzen/uniconversor" target="_blank" rel="noopener noreferrer" id="gitStarBtn" class="star-chip" role="button" aria-label="Apoiar com estrela no GitHub">
+                    <svg class="star-svg" width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" aria-hidden="true">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span id="starChipText">⭐</span>
+                </a>
+
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Alternar tema de cores" title="Tema: Automático / Escuro / Claro">
+                    <span class="theme-icon" id="themeIcon">🌓</span>
+                </button>
+
+                <div class="lang-control-wrap">
+                    <label for="languageSelect" class="sr-only">Idioma / Language</label>
+                    <svg class="lang-globe-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <select id="languageSelect" class="language-select" aria-label="Selecionar idioma">
+                        <option value="pt-BR">PT-BR</option>
+                        <option value="pt-PT">PT-PT</option>
+                        <option value="en">EN</option>
+                        <option value="es">ES</option>
+                        <option value="fr">FR</option>
+                        <option value="de">DE</option>
+                        <option value="ru">RU</option>
+                        <option value="zh-CN">中文</option>
+                        <option value="ja">日本語</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container" role="main">
+            <!-- Subtítulo descritivo -->
+            <p class="hero-subtitle" id="appSubtitle">
+                Conversão Offline de Documentos, PDFs e Imagens com qualidade original.
+            </p>
+
+            <!-- Input Nativo Oculto para Múltiplos Arquivos -->
+            <input type="file" id="mobileFileInput" multiple accept=".docx,.rtf,.odt,.xlsx,.xls,.ods,.csv,.pptx,.odp,.txt,.note,.log,.md,.html,.htm,.json,.xml,.sql,.js,.py,.css,.png,.jpg,.jpeg,.jpe,.jfif,.pjpeg,.pjp,.webp,.svg,.bmp,.dib,.gif,.ico,.pdf" class="hidden" />
+
+            <!-- Card de Seleção Inicial de Arquivos -->
+            <section class="upload-card" id="uploadArea" role="button" tabindex="0" aria-label="Toque para selecionar um ou mais arquivos">
+                <div class="upload-icon-box" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <p class="upload-title" id="uploadText">Toque para selecionar 1 ou mais arquivos</p>
+                <p class="upload-desc" id="uploadSubtext">Suporta DOCX, Planilhas, Slides, TXT, Markdown, Código, Imagens e PDF</p>
+                <button type="button" class="btn btn-primary btn-pick" id="selectFileBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                    <span id="selectFileBtnText">Selecionar Arquivos</span>
+                </button>
+            </section>
+
+            <!-- Gerenciador de Fila de Arquivos -->
+            <section class="file-manager hidden" id="fileManager" aria-label="Fila de arquivos selecionados">
+                <div class="queue-header">
+                    <div class="queue-meta">
+                        <span class="badge-count" id="fileCountBadge">1 arquivo</span>
+                        <span class="queue-size" id="fileTotalSize">0 KB</span>
+                    </div>
+                    <div class="queue-actions">
+                        <button type="button" class="btn-queue-action" id="addMoreFilesBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span id="addMoreFilesBtnText">Adicionar</span>
+                        </button>
+                        <button type="button" class="btn-queue-action btn-queue-clear" id="clearAllFilesBtn">
+                            <span id="clearAllFilesBtnText">Limpar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Seletor de Modo (Exibido quando há 2+ arquivos) -->
+                <div class="mode-selector hidden" id="outputModeSelector" role="radiogroup" aria-labelledby="outputModeTitle">
+                    <span class="section-label" id="outputModeTitle">Modo de Exportação:</span>
+                    <div class="mode-grid">
+                        <label class="mode-card active" id="labelModeMerge">
+                            <input type="radio" name="outputMode" value="merge" id="modeMergeRadio" checked class="sr-only" />
+                            <span class="mode-card-title" id="modeMergeTitle">Juntar em 1 PDF só</span>
+                            <span class="mode-card-sub" id="modeMergeSub">Unifica na ordem abaixo</span>
+                        </label>
+                        <label class="mode-card" id="labelModeSeparate">
+                            <input type="radio" name="outputMode" value="separate" id="modeSeparateRadio" class="sr-only" />
+                            <span class="mode-card-title" id="modeSeparateTitle">Arquivos separados</span>
+                            <span class="mode-card-sub" id="modeSeparateSub">1 PDF para cada arquivo</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dica de Reordenação Tátil -->
+                <div class="reorder-banner hidden" id="reorderHintBanner">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="17 11 12 6 7 11"></polyline>
+                        <polyline points="17 18 12 13 7 18"></polyline>
+                    </svg>
+                    <span id="reorderHintText">Segure e arraste pela alça ⠿ ou use ▲ ▼ para ordenar as páginas.</span>
+                </div>
+
+                <!-- Lista de Arquivos -->
+                <div class="file-list" id="fileListScrollable" role="list"></div>
+            </section>
+
+            <!-- Seletor de Ação para PDF -->
+            <section class="options-card hidden" id="pdfTargetSelector" role="region" aria-labelledby="targetFormatTitle">
+                <span class="option-label" id="targetFormatTitle">O que deseja fazer com seus arquivos PDF?</span>
+                <div class="target-grid">
+                    <label class="target-card active" id="targetCardMerge">
+                        <input type="radio" name="mobilePdfAction" value="optimize_merge" checked class="sr-only">
+                        <span class="target-title" id="targetTitleMerge">Organizar &amp; Otimizar PDF</span>
+                        <span class="target-desc" id="targetDescMerge">Juntar múltiplos PDFs ou compactar tamanho</span>
+                    </label>
+                    <!-- Opção 1: Páginas Inteiras para Imagem (JPG / PNG) -->
+                    <label class="target-card" id="targetCardPageImages">
+                        <input type="radio" name="mobilePdfAction" value="to_page_images" class="sr-only">
+                        <div class="target-card-header">
+                            <span class="target-badge badge-teal" id="badgePageImages">Página Inteira • 150 DPI</span>
+                        </div>
+                        <div class="target-card-body">
+                            <div class="target-title-wrap">
+                                <svg class="target-icon text-teal" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <span class="target-title" id="targetTitlePageImages">Páginas para Imagem (JPG / PNG)</span>
+                            </div>
+                            <span class="target-desc" id="targetDescPageImages">Converte cada página inteira do PDF em imagem limpa em alta resolução</span>
+                        </div>
+                    </label>
+                    <!-- Opção 2: Extrair Imagens Embutidas -->
+                    <label class="target-card" id="targetCardExtractImages">
+                        <input type="radio" name="mobilePdfAction" value="to_extracted_images" class="sr-only">
+                        <div class="target-card-header">
+                            <span class="target-badge badge-amber" id="badgeExtractImages">Fotos &amp; Logos • Sem Perdas</span>
+                        </div>
+                        <div class="target-card-body">
+                            <div class="target-title-wrap">
+                                <svg class="target-icon text-amber" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                                <span class="target-title" id="targetTitleExtractImages">Extrair Imagens Embutidas</span>
+                            </div>
+                            <span class="target-desc" id="targetDescExtractImages">Extrai todas as fotos, gráficos e logos embutidos dentro do PDF (como foto de perfil)</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Sub-painel contextual de formato para imagens (Mobile) -->
+                <div class="image-sub-options hidden" id="imageSubOptions" role="region" aria-label="Ajustes de saída de imagem">
+                    <div class="option-row">
+                        <label for="imageFormatSelect" class="option-label" id="labelImageFormat">Formato de Saída</label>
+                        <select id="imageFormatSelect" class="select-input">
+                            <option value="png" selected id="optImgPng">PNG (Sem Perdas / Nítido)</option>
+                            <option value="jpg" id="optImgJpg">JPG (Compacto / Fotográfico)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações de Página (Documentos) -->
+            <section class="options-card hidden" id="conversionOptions" aria-label="Configurações de página">
+                <div class="option-row">
+                    <label for="pageSizeSelect" class="option-label" id="labelPageSize">Tamanho da Página</label>
+                    <select id="pageSizeSelect" class="select-input">
+                        <option value="auto" selected id="optPageOriginal">Original / Automático</option>
+                        <option value="A4" id="optPageA4">A4 (210 × 297 mm)</option>
+                        <option value="Letter" id="optPageLetter">Carta / Letter</option>
+                    </select>
+                </div>
+                <div class="option-row">
+                    <label for="orientationSelect" class="option-label" id="labelOrientation">Orientação</label>
+                    <select id="orientationSelect" class="select-input">
+                        <option value="auto" selected id="optOrientAuto">Automática</option>
+                        <option value="portrait" id="optOrientPortrait">Retrato (Vertical)</option>
+                        <option value="landscape" id="optOrientLandscape">Paisagem (Horizontal)</option>
+                    </select>
+                </div>
+                <div class="option-row">
+                    <label for="marginSelect" class="option-label" id="labelMargin">Margens</label>
+                    <select id="marginSelect" class="select-input">
+                        <option value="default" selected id="optMarginDefault">Padrão (15 mm)</option>
+                        <option value="compact" id="optMarginCompact">Compacta (8 mm)</option>
+                        <option value="none" id="optMarginNone">Sem Margem (0 mm)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Botões Principais de Conversão -->
+            <section class="action-group hidden" id="actions">
+                <button type="button" class="btn btn-primary btn-convert" id="convertBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <path d="M9 15l2 2 4-4"></path>
+                    </svg>
+                    <span id="convertBtnText">Converter para PDF Fiel</span>
+                </button>
+
+                <button type="button" class="btn btn-secondary btn-optimize hidden" id="optimizeBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span id="optimizeBtnText">Otimizar e Compactar PDF</span>
+                </button>
+            </section>
+
+            <!-- Progresso -->
+            <section class="progress-card hidden" id="progressContainer" role="status" aria-live="polite">
+                <div class="progress-track">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-label" id="progressText">Convertendo arquivos...</p>
+            </section>
+
+            <!-- Tela de Sucesso (Tela 3) -->
+            <section class="success-card hidden" id="successMessage" role="region" aria-live="polite">
+                <div class="success-header">
+                    <div class="success-check-badge" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="success-title" id="successTitle">PDF gerado com sucesso!</h2>
+                    <p class="success-subtitle" id="successMeta">Formatação original preservada</p>
+                </div>
+
+                <div class="saved-file-pill" id="successDetails">documento.pdf</div>
+
+                <!-- Lista de PDFs gerados (quando em modo separado) -->
+                <div class="generated-files-list hidden" id="generatedFilesList"></div>
+
+                <div class="success-btn-grid">
+                    <button type="button" class="btn btn-success-main" id="openPdfBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span id="openPdfBtnText">Abrir PDF</span>
+                    </button>
+
+                    <button type="button" class="btn btn-secondary" id="sharePdfBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        <span id="sharePdfBtnText">Compartilhar / Salvar</span>
+                    </button>
+                </div>
+
+                <button type="button" class="btn btn-outline-new" id="newConversionBtn">
+                    <span id="newConversionBtnText">Nova Conversão</span>
+                </button>
+
+                <!-- Card de Apoio Solidário Mobile -->
+                <div class="support-card" id="pixSolidarioCard">
+                    <div class="support-top-badges">
+                        <span class="support-badge" id="pixBadge">Apoio Solidário</span>
+                        <span class="support-badge-muted" id="pixBadgeSub">100% Gratuito &amp; Sem Anúncios</span>
+                    </div>
+                    <h3 class="support-title" id="pixCardTitle">Se gostou do sistema, nos compre uma coca-cola 🥺</h3>
+                    <p class="support-desc" id="pixCardDesc">
+                        Apoie pelo QR Code PIX (Brasil) ou pelas carteiras internacionais abaixo.
+                    </p>
+
+                    <div class="support-sections">
+                        <!-- Bloco PIX -->
+                        <div class="pix-box">
+                            <span class="support-tag" id="pixMethodTag">PIX (Brasil)</span>
+                            <div class="qr-frame">
+                                <img src="pix-qrcode.png" alt="QR Code PIX" class="qr-img" width="132" height="132" />
+                            </div>
+                            <button type="button" class="btn-save-qr" id="saveQrBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="saveQrBtnText">Salvar / Compartilhar QR Code</span>
+                            </button>
+                            <span class="qr-hint" id="pixQrHint">No app do banco, escolha "Ler QR Code da Galeria"</span>
+                        </div>
+
+                        <!-- Bloco Internacional -->
+                        <div class="intl-box">
+                            <span class="support-tag" id="intlSupportTag">Apoio Internacional</span>
+                            <p class="intl-sub" id="intlDesc">Cartão internacional, Apple Pay ou Google Pay:</p>
+                            <div class="wallet-stack">
+                                <button type="button" class="btn-wallet btn-bmc" id="openBmcBtn">
+                                    <span>☕ Buy Me a Coffee</span>
+                                </button>
+                                <button type="button" class="btn-wallet btn-kofi" id="openKofiBtn">
+                                    <span>❤️ Ko-fi</span>
+                                </button>
+                                <button type="button" class="btn-wallet btn-afdian" id="openAfdianBtn">
+                                    <span id="openAfdianBtnText">⚡ Afdian</span>
+                                </button>
+                            </div>
+
+                            <button type="button" class="btn-contact" id="contactPartnershipBtn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                <span id="contactPartnershipText">Contato para Parcerias</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer" aria-label="Formatos suportados e rodapé">
+            <div class="footer-formats-section">
+                <p class="footer-title" id="footerTitle">Formatos suportados com preservação de layout original:</p>
+                <div class="format-badges" aria-label="Lista de formatos suportados">
+                    <span class="badge" id="badgeWord">Word (DOCX, RTF, ODT)</span>
+                    <span class="badge" id="badgeNotes">Notas &amp; Texto (TXT, MD, NOTE)</span>
+                    <span class="badge" id="badgeSheets">Planilhas (XLSX, XLS, CSV, ODS)</span>
+                    <span class="badge" id="badgeSlides">Slides (PPTX, ODP)</span>
+                    <span class="badge" id="badgeCode">Web &amp; Código (HTML, JSON, XML, SQL)</span>
+                    <span class="badge" id="badgeImages">Fotos &amp; Imagens (PNG, JPG, JFIF, WEBP, SVG, GIF, BMP, ICO)</span>
+                    <span class="badge badge-pdf" id="badgePdf">Documentos PDF (Juntar, Reordenar, Otimizar &amp; Imagens)</span>
+                </div>
+                <div class="pdf-hint-box" role="note" aria-label="Dica para arquivos PDF">
+                    <span class="pdf-hint-icon" aria-hidden="true">💡</span>
+                    <div class="pdf-hint-content">
+                        <strong class="pdf-hint-lead" id="pdfHintTitle">Dica de PDFs:</strong>
+                        <span class="pdf-hint-text" id="pdfHintText">Se adicionar arquivos PDF, você pode juntá-los a outros documentos ou mesclar múltiplos PDFs em um só na ordem que preferir. Também é possível alterar o formato/página (A4, Carta) ou otimizar o tamanho, tanto em um PDF único unificado quanto em arquivos separados.</span>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-bottom-text" id="footerText">Preservação nativa de layout • 100% Offline &amp; Seguro</p>
+        </footer>
+    </div>
+
+    <!-- Toast de feedback tátil -->
+    <div id="mobileToast" class="mobile-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Bibliotecas Offline Locais -->
+    <script src="lib/pdf-lib.min.js"></script>
+    <script src="lib/jszip.min.js"></script>
+    <script src="lib/xlsx.full.min.js"></script>
+    <script src="lib/mammoth.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

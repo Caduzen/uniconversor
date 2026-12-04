@@ -1,0 +1,31 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# Internos
+AGENTS.md
+TEST_INFRA.md
+docs/
+scratch/
+scratch-render.html
+divulgacao/
+
+# Chaves, segredos e builds
+*.jks
+*.keystore
+*.pem
+*.key
+.env
+.env.*
+*.apk
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# Saídas geradas e espelhadas
+testes/saida-pdf/
+testes/resultado-testes.json
+mobile/android/app/src/main/assets/www/
+mobile/ios/UniConversor/www/
